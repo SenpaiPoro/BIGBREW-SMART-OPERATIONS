@@ -2,9 +2,6 @@
 <?php
 include 'include/header.php';
 include 'include/sidebar.php';
-
-$firstName = explode(' ', trim($userName))[0];
-$today = date('M j, Y');
 ?>
 
 <!-- ===================== MAIN ===================== -->
