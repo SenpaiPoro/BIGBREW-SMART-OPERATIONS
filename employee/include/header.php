@@ -23,4 +23,3 @@ if (empty($_SESSION['username'])) {
 <link rel="stylesheet" href="../assets/CSS/style.css">  
 </head>
 <body>
-<div class="app">
