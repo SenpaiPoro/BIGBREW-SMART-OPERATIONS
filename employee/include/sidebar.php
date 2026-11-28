@@ -54,10 +54,6 @@
   </nav>
 
   <div class="sb-user">
-    <div class="who">
-      <strong><!-- full name -->Full Name</strong>
-      <span><!-- role -->Cashier</span>
-    </div>
     <div class="sidebar-bottom">
       <div class="sidebar-bottom">
         <form action="<?= BASE_URL ?>/../logout.php" method="POST" id="logoutForm">
