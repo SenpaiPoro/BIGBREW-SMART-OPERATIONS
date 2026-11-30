@@ -1,15 +1,12 @@
 
 <!-- ===================== SIDEBAR ===================== -->
 <aside class="sidebar" id="sidebar">
-
     <!-- SIDEBAR HEADER -->
     <div class="sb-head">
-
         <div class="sb-brand">
             <strong>BIGBREW</strong>
             <span>Smart Operations</span>
         </div>
-
         <button
             class="sb-collapse"
             id="sb-collapse"
@@ -29,12 +26,9 @@
                 <path d="M15 18l-6-6 6-6" />
             </svg>
         </button>
-
     </div>
-
     <!-- SIDEBAR NAVIGATION -->
     <nav class="nav">
-
         <a href="dashboard.php" class="nav-item active" title="Dashboard">
             <span class="ic">
                 <svg width="18" height="18" viewBox="0 0 24 24"
@@ -45,7 +39,6 @@
             </span>
             <span class="label">Dashboard</span>
         </a>
-
         <a href="new-sale.php" class="nav-item" title="New Sale">
             <span class="ic">
                 <svg width="16" height="16" viewBox="0 0 24 24"
@@ -56,7 +49,6 @@
             </span>
             <span class="label">New Sale</span>
         </a>
-
         <a href="order-queue.php" class="nav-item" title="Order Queue">
             <span class="ic">
                 <svg width="18" height="18" viewBox="0 0 24 24"
@@ -68,14 +60,12 @@
             <span class="label">Order Queue</span>
             <span class="nav-badge">0</span>
         </a>
-
         <a href="sales.php" class="nav-item" title="Sales">
             <span class="ic" style="font-size:16px;font-weight:500">
                 ₱
             </span>
             <span class="label">Sales</span>
         </a>
-
         <a href="stock-alerts.php" class="nav-item" title="Stock Alerts">
             <span class="ic">
                 <svg width="18" height="18" viewBox="0 0 24 24"
@@ -88,12 +78,9 @@
             <span class="label">Stock Alerts</span>
             <span class="nav-badge">0</span>
         </a>
-
     </nav>
-
     <!-- SIDEBAR USER / LOGOUT -->
     <div class="sb-user">
-
         <form
             action="<?= BASE_URL ?>/logout.php"
             method="POST"
@@ -110,30 +97,21 @@
                 <span>Sign Out</span>
             </button>
         </form>
-
     </div>
-
 </aside>
-
 <!-- ===================== LOGOUT CONFIRMATION MODAL ===================== -->
 <div class="logout-modal-overlay" id="logoutModal">
-
     <div class="logout-modal-card">
-
         <div class="logout-modal-icon">
             <svg class="i" width="28" height="28">
                 <use href="#i-logout" />
             </svg>
         </div>
-
         <h3>Sign Out?</h3>
-
         <p>
             Are you sure you want to sign out of your account?
         </p>
-
         <div class="logout-modal-actions">
-
             <button
                 type="button"
                 class="logout-cancel"
@@ -141,7 +119,6 @@
             >
                 Cancel
             </button>
-
             <button
                 type="submit"
                 form="logoutForm"
@@ -151,9 +128,6 @@
             >
                 Yes, Sign Out
             </button>
-
         </div>
-
     </div>
-
 </div>
