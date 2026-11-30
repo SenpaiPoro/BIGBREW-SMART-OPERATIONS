@@ -55,7 +55,6 @@ $today = date('M j, Y');
 <body>
 
     <?php include 'include/sidebar.php'; ?>
-
     <!-- ===================== MAIN ===================== -->
     <div class="main">
 
