@@ -51,13 +51,10 @@ $today = date('M j, Y');
 
     <link rel="stylesheet" href="../assets/CSS/style.css">
 </head>
-
 <body>
-
     <?php include 'include/sidebar.php'; ?>
     <!-- ===================== MAIN ===================== -->
     <div class="main">
-
         <!-- TOPBAR -->
         <header class="topbar">
             <div class="left">
@@ -67,9 +64,5 @@ $today = date('M j, Y');
 
             <div class="right">
                 <span class="date"><?= htmlspecialchars($today) ?></span>
-
-                <a href="stock-alerts.php" class="alert-chip">
-                    ⚠ <span>0</span> stock alerts
-                </a>
             </div>
         </header>
