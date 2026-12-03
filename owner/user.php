@@ -1,10 +1,10 @@
-<?php 
-$pageTitle  = 'Reports';
+<?php
+$pageTitle = 'Reports';
 $activePage = 'reports';
-require_once __DIR__ . '/include/header.php';?>
+require_once __DIR__ . '/include/header.php'; ?>
 <div class="reports-page">
 
-a    <div class="reports-card">
+    a <div class="reports-card">
         <!-- Header -->
         <div class="reports-card-header">
             <div class="reports-header-content">
@@ -51,60 +51,58 @@ a    <div class="reports-card">
                         if (mysqli_num_rows($Data) > 0) {
 
                             foreach ($Data as $DataList) {
-                        ?>
+                                ?>
 
-                        <tr>
+                                <tr>
 
-                            <td>
-                                <?= htmlspecialchars($DataList['first_name'] ?? ''); ?> <?= htmlspecialchars($DataList['last_name'] ?? ''); ?>
-                            </td>
+                                    <td>
+                                        <?= htmlspecialchars($DataList['first_name'] ?? ''); ?>
+                                        <?= htmlspecialchars($DataList['last_name'] ?? ''); ?>
+                                    </td>
 
-                            <td>
-                                <?= htmlspecialchars($DataList['position'] ?? ''); ?>
-                            </td>
+                                    <td>
+                                        <?= htmlspecialchars($DataList['position'] ?? ''); ?>
+                                    </td>
 
-                            <td>
+                                    <td>
 
-                                <div class="reports-row-actions">
+                                        <div class="reports-row-actions">
 
-                                    <a
-                                        href="edit_hotel.php?id=<?= $DataList['id']; ?>"
-                                        class="reports-action reports-action-edit">
-                                        Edit
-                                    </a>
+                                            <a href="edit_hotel.php?id=<?= $DataList['id']; ?>"
+                                                class="reports-action reports-action-edit">
+                                                Edit
+                                            </a>
 
-                                    <a
-                                        href="hotel_view.php?id=<?= $DataList['id']; ?>"
-                                        class="reports-action reports-action-view">
-                                        View
-                                    </a>
+                                            <a href="hotel_view.php?id=<?= $DataList['id']; ?>"
+                                                class="reports-action reports-action-view">
+                                                View
+                                            </a>
 
-                                    <a
-                                        href="include/deleteresume.php?id=<?= $DataList['id']; ?>"
-                                        class="reports-action reports-action-delete"
-                                        onclick="return confirm('Are you sure you want to delete this experience?');">
-                                        Delete
-                                    </a>
+                                            <a href="include/deleteresume.php?id=<?= $DataList['id']; ?>"
+                                                class="reports-action reports-action-delete"
+                                                onclick="return confirm('Are you sure you want to delete this experience?');">
+                                                Delete
+                                            </a>
 
-                                </div>
+                                        </div>
 
-                            </td>
+                                    </td>
 
-                        </tr>
+                                </tr>
 
-                        <?php
+                                <?php
                             }
 
                         } else {
-                        ?>
+                            ?>
 
-                        <tr>
-                            <td colspan="4" class="reports-empty">
-                                No Record!
-                            </td>
-                        </tr>
+                            <tr>
+                                <td colspan="4" class="reports-empty">
+                                    No Record!
+                                </td>
+                            </tr>
 
-                        <?php
+                            <?php
                         }
                         ?>
 
@@ -122,4 +120,3 @@ a    <div class="reports-card">
 
 
 <?php require_once __DIR__ . '/include/footer.php'; ?>
-    
