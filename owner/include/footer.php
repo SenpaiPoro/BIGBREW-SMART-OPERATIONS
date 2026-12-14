@@ -27,7 +27,6 @@
         overlay.addEventListener('click', window.closeMenu);
     })();
 
-
     document.addEventListener("DOMContentLoaded", function () {
         const modal = document.getElementById("logoutModal");
         const openButton = document.getElementById("openLogoutModal");

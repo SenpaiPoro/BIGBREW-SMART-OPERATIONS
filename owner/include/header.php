@@ -53,12 +53,14 @@ if ($userInitials === '') {
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= e($pageTitle) ?> · BigBrew Smart Operations</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <!-- Icon sprite (used with <svg class="i"><use href="#i-name"/></svg>) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -133,7 +135,7 @@ if ($userInitials === '') {
     </defs>
   </svg>
   <div class="app-shell">
-        <?php include __DIR__ . '/sidebar.php'; ?>
+    <?php include __DIR__ . '/sidebar.php'; ?>
     <!-- ===================== WORKSPACE ===================== -->
     <div class="workspace">
       <header class="topbar">
