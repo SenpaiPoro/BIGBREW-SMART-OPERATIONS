@@ -1,4 +1,3 @@
-
 <?php
 include 'include/header.php';
 ?>
@@ -25,17 +24,12 @@ include 'include/header.php';
 
             <div class="user-card-header">
                 <div class="user-header-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg"
-                         width="25" height="25"
-                         viewBox="0 0 24 24"
-                         fill="none" stroke="currentColor"
-                         stroke-width="1.8"
-                         stroke-linecap="round"
-                         stroke-linejoin="round">
-                        <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                        <circle cx="10" cy="7" r="4"/>
-                        <path d="M20 8v6"/>
-                        <path d="M23 11h-6"/>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="10" cy="7" r="4" />
+                        <path d="M20 8v6" />
+                        <path d="M23 11h-6" />
                     </svg>
                 </div>
 
@@ -47,16 +41,10 @@ include 'include/header.php';
 
             <div class="user-card-body">
 
-                <form action="../config/code.php"
-                      method="POST"
-                      class="user-form"
-                      id="addUserForm">
+                <form action="../config/code.php" method="POST" class="user-form" id="addUserForm">
 
-                    <input
-                        type="hidden"
-                        name="user_id"
-                        value="<?= htmlspecialchars((string)($id ?? ''), ENT_QUOTES, 'UTF-8'); ?>"
-                    >
+                    <input type="hidden" name="user_id"
+                        value="<?= htmlspecialchars((string) ($id ?? ''), ENT_QUOTES, 'UTF-8'); ?>">
 
                     <!-- PERSONAL INFORMATION -->
                     <div class="user-form-section">
@@ -74,32 +62,16 @@ include 'include/header.php';
                                 <label for="first_name">
                                     First Name <span>*</span>
                                 </label>
-                                <input
-                                    type="text"
-                                    id="first_name"
-                                    name="first_name"
-                                    class="form-control"
-                                    placeholder="Enter first name"
-                                    maxlength="255"
-                                    autocomplete="given-name"
-                                    required
-                                >
+                                <input type="text" id="first_name" name="first_name" class="form-control"
+                                    placeholder="Enter first name" maxlength="255" autocomplete="given-name" required>
                             </div>
 
                             <div class="user-field">
                                 <label for="last_name">
                                     Last Name <span>*</span>
                                 </label>
-                                <input
-                                    type="text"
-                                    id="last_name"
-                                    name="last_name"
-                                    class="form-control"
-                                    placeholder="Enter last name"
-                                    maxlength="255"
-                                    autocomplete="family-name"
-                                    required
-                                >
+                                <input type="text" id="last_name" name="last_name" class="form-control"
+                                    placeholder="Enter last name" maxlength="255" autocomplete="family-name" required>
                             </div>
 
                         </div>
@@ -121,32 +93,16 @@ include 'include/header.php';
                                 <label for="username">
                                     Username <span>*</span>
                                 </label>
-                                <input
-                                    type="text"
-                                    id="username"
-                                    name="username"
-                                    class="form-control"
-                                    placeholder="Create a username"
-                                    maxlength="255"
-                                    autocomplete="username"
-                                    required
-                                >
+                                <input type="text" id="username" name="username" class="form-control"
+                                    placeholder="Create a username" maxlength="255" autocomplete="username" required>
                             </div>
 
                             <div class="user-field">
                                 <label for="password">
                                     Password <span>*</span>
                                 </label>
-                                <input
-                                    type="password"
-                                    id="password"
-                                    name="password"
-                                    class="form-control"
-                                    placeholder="Enter password"
-                                    minlength="8"
-                                    autocomplete="new-password"
-                                    required
-                                >
+                                <input type="password" id="password" name="password" class="form-control"
+                                    placeholder="Enter password" minlength="8" autocomplete="new-password" required>
                                 <small>Use at least 8 characters.</small>
                             </div>
 
@@ -154,16 +110,9 @@ include 'include/header.php';
                                 <label for="confirm_password">
                                     Confirm Password <span>*</span>
                                 </label>
-                                <input
-                                    type="password"
-                                    id="confirm_password"
-                                    name="confirm_password"
-                                    class="form-control"
-                                    placeholder="Re-enter password"
-                                    minlength="8"
-                                    autocomplete="new-password"
-                                    required
-                                >
+                                <input type="password" id="confirm_password" name="confirm_password"
+                                    class="form-control" placeholder="Re-enter password" minlength="8"
+                                    autocomplete="new-password" required>
                             </div>
 
                         </div>
@@ -184,12 +133,7 @@ include 'include/header.php';
                                 User Role <span>*</span>
                             </label>
 
-                            <select
-                                id="type"
-                                name="position"
-                                class="form-select"
-                                required
-                            >
+                            <select id="type" name="position" class="form-select" required>
                                 <option value="manager">Manager</option>
                                 <option value="employee">Employee</option>
                             </select>
@@ -212,11 +156,7 @@ include 'include/header.php';
                                 Cancel
                             </a>
 
-                            <button
-                                type="submit"
-                                name="user_add"
-                                class="user-submit-btn"
-                            >
+                            <button type="submit" name="user_add" class="user-submit-btn">
                                 Create User
                                 <span aria-hidden="true">&rarr;</span>
                             </button>
@@ -236,16 +176,16 @@ include 'include/header.php';
 </div>
 
 <script>
-document.getElementById('addUserForm').addEventListener('submit', function (event) {
-    const password = document.getElementById('password').value;
-    const confirmPassword = document.getElementById('confirm_password').value;
+    document.getElementById('addUserForm').addEventListener('submit', function (event) {
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirm_password').value;
 
-    if (password !== confirmPassword) {
-        event.preventDefault();
-        alert('Passwords do not match. Please check your entries.');
-        document.getElementById('confirm_password').focus();
-    }
-});
+        if (password !== confirmPassword) {
+            event.preventDefault();
+            alert('Passwords do not match. Please check your entries.');
+            document.getElementById('confirm_password').focus();
+        }
+    });
 </script>
 
 <?php include 'include/footer.php'; ?>
