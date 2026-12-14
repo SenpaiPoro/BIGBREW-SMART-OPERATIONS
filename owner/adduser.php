@@ -1,7 +1,4 @@
-<?php
-include 'include/header.php';
-?>
-
+<?php include 'include/header.php'; ?>
 <div class="user-page">
     <div class="user-container">
 
@@ -187,5 +184,4 @@ include 'include/header.php';
         }
     });
 </script>
-
 <?php include 'include/footer.php'; ?>
