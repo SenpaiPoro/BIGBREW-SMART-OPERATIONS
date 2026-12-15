@@ -171,7 +171,6 @@
 
     </div>
 </div>
-
 <script>
     document.getElementById('addUserForm').addEventListener('submit', function (event) {
         const password = document.getElementById('password').value;
