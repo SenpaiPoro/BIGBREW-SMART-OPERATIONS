@@ -6,12 +6,10 @@
  * and holds the script shared by every page (mobile sidebar).
  */
 ?>
-
 <footer class="page-footer">BigBrew Smart Operations · Putatan Branch · © <?= date('Y') ?></footer>
 </main>
 </div><!-- /.workspace -->
 </div><!-- /.app-shell -->
-
 <script>
     /* Mobile sidebar - shared by every page */
     (function () {
@@ -54,8 +52,6 @@
             }
         });
     });
-
 </script>
 </body>
-
 </html>
