@@ -121,14 +121,11 @@ function addToOrder(string $productId, string $size = 'small', string $sugar = '
         ];
     }
 }
-
-function getAddons(): array
-{
-    return ['Pearl', 'Crystal', 'Cream Cheese', 'Cream Puff', 'Cheesecake', 'Crushed Oreo', 'Coffee Jelly', 'Whipped Cream'];
+function getAddons(): array{
+        return ['Pearl', 'Crystal', 'Cream Cheese', 'Cream Puff', 'Cheesecake', 'Crushed Oreo', 'Coffee Jelly', 'Whipped Cream'];
 }
 
-function getProduct(string $productId): ?array
-{
+function getProduct(string $productId): ?array{
     $products = getProducts();
     return $products[$productId] ?? null;
 }
@@ -149,21 +146,18 @@ function calculateOrderTotal(array $cart = null): float
     return $total;
 }
 
-function getCartItemCount(): int
-{
+function getCartItemCount(): int{
     $count = 0;
     foreach (getCart() as $item)
         $count += (int) $item['quantity'];
     return $count;
 }
 
-function money(float $amount): string
-{
+function money(float $amount): string{
     return '₱' . number_format($amount, 2);
 }
 
-function clearOrder(): void
-{
+function clearOrder(): void{
     $_SESSION['cart'] = [];
 }
 ?>
