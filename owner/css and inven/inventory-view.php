@@ -1,6 +1,6 @@
 <?php
 
-$pageTitle  = 'Inventory';
+$pageTitle = 'Inventory';
 
 $activePage = 'inventory';
 
@@ -8,1397 +8,1448 @@ require_once __DIR__ . '/include/header.php';
 
 ?>
 
-      <!-- =====================================================
+<!-- =====================================================
 
            VIEW: INVENTORY + INGREDIENTS (same layout, title changes)
 
            ===================================================== -->
 
-      <section class="view active" id="view-inventory">
+<section class="view active" id="view-inventory">
 
-        <div class="page-intro">
+  <div class="page-intro">
 
-          <div>
+    <div>
 
-            <span class="eyebrow blue">STOCK CONTROL</span>
+      <span class="eyebrow blue">STOCK CONTROL</span>
 
-            <h1 id="inv-title">Inventory</h1>
+      <h1 id="inv-title">Inventory</h1>
 
-            <p>Track every component behind the menu, from individual flavors to cups and ice.</p>
+      <p>Track every component behind the menu, from individual flavors to cups and ice.</p>
 
-          </div>
+    </div>
 
-          <!-- Owner only -->
+    <!-- Owner only -->
 
-          <button class="btn primary" type="button" data-open="modal-edit"><svg class="i" width="16" height="16"><use href="#i-plus"/></svg> Add ingredient</button>
+    <button class="btn primary" type="button" data-open="modal-edit"><svg class="i" width="16" height="16">
+        <use href="#i-plus" />
+      </svg> Add ingredient</button>
 
-        </div>
+  </div>
 
 
 
-        <div class="metric-grid compact-metrics upgrade-metrics">
+  <div class="metric-grid compact-metrics upgrade-metrics">
 
-          <div class="metric-card"><span>Total ingredients</span><strong>0</strong></div>
+    <div class="metric-card"><span>Total ingredients</span><strong>0</strong></div>
 
-          <div class="metric-card"><span>In stock</span><strong>0</strong></div>
+    <div class="metric-card"><span>In stock</span><strong>0</strong></div>
 
-          <div class="metric-card"><span>Low / out of stock</span><strong>0</strong></div>
+    <div class="metric-card"><span>Low / out of stock</span><strong>0</strong></div>
 
-          <div class="metric-card"><span>Expiring soon</span><strong>0</strong></div>
+    <div class="metric-card"><span>Expiring soon</span><strong>0</strong></div>
 
-          <div class="metric-card"><span>Expired</span><strong>0</strong></div>
+    <div class="metric-card"><span>Expired</span><strong>0</strong></div>
 
-          <div class="metric-card"><span>Estimated stock value</span><strong>₱0.00</strong></div>
+    <div class="metric-card"><span>Estimated stock value</span><strong>₱0.00</strong></div>
 
-        </div>
+  </div>
 
 
 
-        <div class="panel table-panel">
+  <div class="panel table-panel">
 
-          <div class="table-toolbar upgraded-toolbar">
+    <div class="table-toolbar upgraded-toolbar">
 
-            <div class="tabs scroll-tabs">
+      <div class="tabs scroll-tabs">
 
-              <button type="button" class="selected" data-group="inv" data-target="pane-stock">Stock levels</button>
+        <button type="button" class="selected" data-group="inv" data-target="pane-stock">Stock levels</button>
 
-              <button type="button" data-group="inv" data-target="pane-lots">Expiration lots</button>
+        <button type="button" data-group="inv" data-target="pane-lots">Expiration lots</button>
 
-              <button type="button" data-group="inv" data-target="pane-moves">Movement history</button>
+        <button type="button" data-group="inv" data-target="pane-moves">Movement history</button>
 
-            </div>
+      </div>
 
-            <div class="searchbox">
+      <div class="searchbox">
 
-              <svg class="i" width="16" height="16"><use href="#i-search"/></svg>
+        <svg class="i" width="16" height="16">
+          <use href="#i-search" />
+        </svg>
 
-              <input placeholder="Search name, supplier, product, status...">
+        <input placeholder="Search name, supplier, product, status...">
 
-            </div>
+      </div>
 
-          </div>
+    </div>
 
 
 
-          <!-- ---- Tab: Stock levels ---- -->
+    <!-- ---- Tab: Stock levels ---- -->
 
-          <div data-group="inv" id="pane-stock">
+    <div data-group="inv" id="pane-stock">
 
-            <div class="filter-row upgrade-filters">
+      <div class="filter-row upgrade-filters">
 
-              <select class="filter-select">
+        <select class="filter-select">
 
-                <option>All categories</option>
+          <option>All categories</option>
 
-                <!-- loop: <option>Category name</option> -->
+          <!-- loop: <option>Category name</option> -->
 
-              </select>
+        </select>
 
-              <select class="filter-select">
+        <select class="filter-select">
 
-                <option>All statuses</option>
+          <option>All statuses</option>
 
-                <option>IN STOCK</option>
+          <option>IN STOCK</option>
 
-                <option>LOW STOCK</option>
+          <option>LOW STOCK</option>
 
-                <option>OUT OF STOCK</option>
+          <option>OUT OF STOCK</option>
 
-                <option>EXPIRING SOON</option>
+          <option>EXPIRING SOON</option>
 
-                <option>EXPIRED</option>
+          <option>EXPIRED</option>
 
-              </select>
+        </select>
 
-              <select class="filter-select">
+        <select class="filter-select">
 
-                <option>Name</option>
+          <option>Name</option>
 
-                <option>Stock</option>
+          <option>Stock</option>
 
-                <option>Reorder level</option>
+          <option>Reorder level</option>
 
-                <option>Unit cost</option>
+          <option>Unit cost</option>
 
-                <option>Expiration</option>
+          <option>Expiration</option>
 
-                <option>Usage</option>
+          <option>Usage</option>
 
-                <option>Supplier</option>
+          <option>Supplier</option>
 
-              </select>
+        </select>
 
-            </div>
+      </div>
 
-            <div class="table-scroll">
+      <div class="table-scroll">
 
-              <table>
+        <table>
 
-                <thead>
+          <thead>
 
-                  <tr>
+            <tr>
 
-                    <th>INGREDIENT / ID</th>
+              <th>INGREDIENT / ID</th>
 
-                    <th>CATEGORY</th>
+              <th>CATEGORY</th>
 
-                    <th>AVAILABLE / TOTAL</th>
+              <th>AVAILABLE / TOTAL</th>
 
-                    <th>REORDER / SAFETY</th>
+              <th>REORDER / SAFETY</th>
 
-                    <th>UNIT COST</th>
+              <th>UNIT COST</th>
 
-                    <th>EXPIRATION</th>
+              <th>EXPIRATION</th>
 
-                    <th>STATUS</th>
+              <th>STATUS</th>
 
-                    <th>LINKED PRODUCTS</th>
+              <th>LINKED PRODUCTS</th>
 
-                  </tr>
+            </tr>
 
-                </thead>
+          </thead>
 
-                <tbody>
+          <tbody>
 
-                  <!-- Repeat per ingredient. Clicking a row opens the detail modal.
+            <!-- Repeat per ingredient. Clicking a row opens the detail modal.
 
                        Status badge: IN STOCK = positive | EXPIRED / OUT OF STOCK = negative | LOW STOCK / EXPIRING SOON = warning -->
 
-                  <tr class="click-row" data-open="modal-detail">
+            <tr class="click-row" data-open="modal-detail">
 
-                    <td><strong>Ingredient name</strong><small class="cell-note">ID · Subcategory</small></td>
+              <td><strong>Ingredient name</strong><small class="cell-note">ID · Subcategory</small></td>
 
-                    <td>Category</td>
+              <td>Category</td>
 
-                    <td><strong>0 / 0 unit</strong></td>
+              <td><strong>0 / 0 unit</strong></td>
 
-                    <td>0 / 0 unit</td>
+              <td>0 / 0 unit</td>
 
-                    <td>₱0.00</td>
+              <td>₱0.00</td>
 
-                    <td>YYYY-MM-DD</td>
+              <td>YYYY-MM-DD</td>
 
-                    <td><span class="badge positive">IN STOCK</span></td>
+              <td><span class="badge positive">IN STOCK</span></td>
 
-                    <td>0 products</td>
+              <td>0 products</td>
 
-                  </tr>
+            </tr>
 
-                </tbody>
+          </tbody>
 
-              </table>
+        </table>
 
-            </div>
+      </div>
 
-            <!-- Show when no rows match -->
+      <!-- Show when no rows match -->
 
-            <div class="empty" hidden>
+      <div class="empty" hidden>
 
-              <span class="empty-icon"><svg class="i" width="22" height="22"><use href="#i-box"/></svg></span>
+        <span class="empty-icon"><svg class="i" width="22" height="22">
+            <use href="#i-box" />
+          </svg></span>
 
-              <strong>No matching ingredients</strong>
+        <strong>No matching ingredients</strong>
 
-              <span>Try a different ingredient, product, or stock filter.</span>
+        <span>Try a different ingredient, product, or stock filter.</span>
 
-            </div>
+      </div>
 
-          </div>
+    </div>
 
 
 
-          <!-- ---- Tab: Expiration lots ---- -->
+    <!-- ---- Tab: Expiration lots ---- -->
 
-          <div data-group="inv" id="pane-lots" hidden>
+    <div data-group="inv" id="pane-lots" hidden>
 
-            <div class="table-scroll">
+      <div class="table-scroll">
 
-              <table>
+        <table>
 
-                <thead>
+          <thead>
 
-                  <tr>
+            <tr>
 
-                    <th>INGREDIENT</th>
+              <th>INGREDIENT</th>
 
-                    <th>QUANTITY</th>
+              <th>QUANTITY</th>
 
-                    <th>RECEIVED DATE</th>
+              <th>RECEIVED DATE</th>
 
-                    <th>SYSTEM EXPIRATION</th>
+              <th>SYSTEM EXPIRATION</th>
 
-                    <th>DAYS REMAINING</th>
+              <th>DAYS REMAINING</th>
 
-                    <th>ESTIMATED VALUE</th>
+              <th>ESTIMATED VALUE</th>
 
-                    <th>LOT STATUS</th>
+              <th>LOT STATUS</th>
 
-                    <th>REFERENCE</th>
+              <th>REFERENCE</th>
 
-                  </tr>
+            </tr>
 
-                </thead>
+          </thead>
 
-                <tbody>
+          <tbody>
 
-                  <tr>
+            <tr>
 
-                    <td><strong>Ingredient name</strong></td>
+              <td><strong>Ingredient name</strong></td>
 
-                    <td>0 unit</td>
+              <td>0 unit</td>
 
-                    <td>YYYY-MM-DD</td>
+              <td>YYYY-MM-DD</td>
 
-                    <td>YYYY-MM-DD</td>
+              <td>YYYY-MM-DD</td>
 
-                    <td>0</td>
+              <td>0</td>
 
-                    <td>₱0.00</td>
+              <td>₱0.00</td>
 
-                    <td><span class="badge positive">IN STOCK</span></td>
+              <td><span class="badge positive">IN STOCK</span></td>
 
-                    <td>Reference</td>
+              <td>Reference</td>
 
-                  </tr>
+            </tr>
 
-                </tbody>
+          </tbody>
 
-              </table>
+        </table>
 
-            </div>
+      </div>
 
-          </div>
+    </div>
 
 
 
-          <!-- ---- Tab: Movement history ---- -->
+    <!-- ---- Tab: Movement history ---- -->
 
-          <div data-group="inv" id="pane-moves" hidden>
+    <div data-group="inv" id="pane-moves" hidden>
 
-            <div class="table-scroll">
+      <div class="table-scroll">
 
-              <table>
+        <table>
 
-                <thead>
+          <thead>
 
-                  <tr>
+            <tr>
 
-                    <th>DATE / TIME</th>
+              <th>DATE / TIME</th>
 
-                    <th>INGREDIENT</th>
+              <th>INGREDIENT</th>
 
-                    <th>TYPE</th>
+              <th>TYPE</th>
 
-                    <th>CHANGE</th>
+              <th>CHANGE</th>
 
-                    <th>PREVIOUS</th>
+              <th>PREVIOUS</th>
 
-                    <th>NEW</th>
+              <th>NEW</th>
 
-                    <th>REFERENCE</th>
+              <th>REFERENCE</th>
 
-                    <th>USER / REASON</th>
+              <th>USER / REASON</th>
 
-                  </tr>
+            </tr>
 
-                </thead>
+          </thead>
 
-                <tbody>
+          <tbody>
 
-                  <!-- Change cell: negative values use class="negative-text", positive use class="positive-text" -->
+            <!-- Change cell: negative values use class="negative-text", positive use class="positive-text" -->
 
-                  <tr>
+            <tr>
 
-                    <td>Date, time</td>
+              <td>Date, time</td>
 
-                    <td><strong>Ingredient name</strong></td>
+              <td><strong>Ingredient name</strong></td>
 
-                    <td><span class="badge">SALE USAGE</span></td>
+              <td><span class="badge">SALE USAGE</span></td>
 
-                    <td class="negative-text">-0</td>
+              <td class="negative-text">-0</td>
 
-                    <td>0</td>
+              <td>0</td>
 
-                    <td>0</td>
+              <td>0</td>
 
-                    <td>Reference</td>
+              <td>Reference</td>
 
-                    <td>User name<small class="cell-note">Reason</small></td>
+              <td>User name<small class="cell-note">Reason</small></td>
 
-                  </tr>
+            </tr>
 
-                </tbody>
+          </tbody>
 
-              </table>
+        </table>
 
-            </div>
+      </div>
 
-            <div class="empty" hidden>
+      <div class="empty" hidden>
 
-              <span class="empty-icon"><svg class="i" width="22" height="22"><use href="#i-box"/></svg></span>
+        <span class="empty-icon"><svg class="i" width="22" height="22">
+            <use href="#i-box" />
+          </svg></span>
 
-              <strong>No movements yet</strong>
+        <strong>No movements yet</strong>
 
-              <span>Sales, waste and receipts will appear here.</span>
+        <span>Sales, waste and receipts will appear here.</span>
 
-            </div>
+      </div>
 
-          </div>
+    </div>
+
+  </div>
+
+
+
+  <div class="upgrade-snapshot">
+
+    <div class="panel">
+
+      <div class="section-head">
+
+        <div>
+
+          <span class="eyebrow">STOCK SIGNALS</span>
+
+          <h2>Ingredients to restock</h2>
 
         </div>
 
+      </div>
 
+      <!-- Repeat (max 5) -->
 
-        <div class="upgrade-snapshot">
+      <button class="upgrade-signal" type="button" data-open="modal-detail">
 
-          <div class="panel">
+        <span><strong>Ingredient name</strong><small>0 unit available · reorder at 0</small></span>
 
-            <div class="section-head">
+        <span>0 affected</span>
 
-              <div>
+      </button>
 
-                <span class="eyebrow">STOCK SIGNALS</span>
+      <div class="empty" hidden>
 
-                <h2>Ingredients to restock</h2>
+        <span class="empty-icon"><svg class="i" width="22" height="22">
+            <use href="#i-box" />
+          </svg></span>
 
-              </div>
+        <strong>Stock levels healthy</strong>
 
-            </div>
+        <span>No ingredients currently below reorder level.</span>
 
-            <!-- Repeat (max 5) -->
+      </div>
 
-            <button class="upgrade-signal" type="button" data-open="modal-detail">
-
-              <span><strong>Ingredient name</strong><small>0 unit available · reorder at 0</small></span>
-
-              <span>0 affected</span>
-
-            </button>
-
-            <div class="empty" hidden>
-
-              <span class="empty-icon"><svg class="i" width="22" height="22"><use href="#i-box"/></svg></span>
-
-              <strong>Stock levels healthy</strong>
-
-              <span>No ingredients currently below reorder level.</span>
-
-            </div>
-
-          </div>
+    </div>
 
 
 
-          <div class="panel">
+    <div class="panel">
 
-            <div class="section-head">
+      <div class="section-head">
 
-              <div>
+        <div>
 
-                <span class="eyebrow">ACTIVITY</span>
+          <span class="eyebrow">ACTIVITY</span>
 
-                <h2>Recent stock changes</h2>
-
-              </div>
-
-            </div>
-
-            <!-- Repeat (max 5) -->
-
-            <div class="category-row">
-
-              <span>Ingredient name<small class="cell-note">TYPE · Date, time</small></span>
-
-              <strong>+0</strong>
-
-            </div>
-
-            <div class="empty" hidden>
-
-              <span class="empty-icon"><svg class="i" width="22" height="22"><use href="#i-box"/></svg></span>
-
-              <strong>No activity yet</strong>
-
-              <span>Your first sale or receipt will appear here.</span>
-
-            </div>
-
-          </div>
+          <h2>Recent stock changes</h2>
 
         </div>
 
+      </div>
+
+      <!-- Repeat (max 5) -->
+
+      <div class="category-row">
+
+        <span>Ingredient name<small class="cell-note">TYPE · Date, time</small></span>
+
+        <strong>+0</strong>
+
+      </div>
+
+      <div class="empty" hidden>
+
+        <span class="empty-icon"><svg class="i" width="22" height="22">
+            <use href="#i-box" />
+          </svg></span>
+
+        <strong>No activity yet</strong>
+
+        <span>Your first sale or receipt will appear here.</span>
+
+      </div>
+
+    </div>
+
+  </div>
 
 
-        <p class="helper-line">Per-receipt lots expire two calendar months after receiving.</p>
 
-      </section>
+  <p class="helper-line">Per-receipt lots expire two calendar months after receiving.</p>
+
+</section>
 
 
 
-      <!-- =====================================================
+<!-- =====================================================
 
            VIEW: RECIPES
 
            ===================================================== -->
 
-      <section class="view" id="view-recipes">
+<section class="view" id="view-recipes">
 
-        <div class="page-intro">
+  <div class="page-intro">
 
-          <div>
+    <div>
 
-            <span class="eyebrow blue">PRODUCTION CONFIGURATION</span>
+      <span class="eyebrow blue">PRODUCTION CONFIGURATION</span>
 
-            <h1>Recipes</h1>
+      <h1>Recipes</h1>
 
-            <p>Configure product-specific ingredients and costs. Quantities are editable by Owner.</p>
+      <p>Configure product-specific ingredients and costs. Quantities are editable by Owner.</p>
 
-          </div>
+    </div>
 
-        </div>
+  </div>
 
 
 
-        <div class="panel recipe-panel">
+  <div class="panel recipe-panel">
 
-          <div class="table-toolbar recipe-overview">
+    <div class="table-toolbar recipe-overview">
 
-            <label class="field">
+      <label class="field">
 
-              <span>Select a product</span>
+        <span>Select a product</span>
 
-              <select>
+        <select>
 
-                <option>Category — Product name</option>
+          <option>Category — Product name</option>
 
-                <!-- loop products -->
+          <!-- loop products -->
 
-              </select>
+        </select>
 
-            </label>
+      </label>
 
-            <div class="recipe-metrics">
+      <div class="recipe-metrics">
 
-              <div><small>REGULAR / HOT PRICE</small><strong>₱0.00</strong></div>
+        <div><small>REGULAR / HOT PRICE</small><strong>₱0.00</strong></div>
 
-              <!-- show INSUFFICIENT DATA when an ingredient has no cost -->
+        <!-- show INSUFFICIENT DATA when an ingredient has no cost -->
 
-              <div><small>EST. RECIPE COST</small><strong>₱0.00</strong></div>
+        <div><small>EST. RECIPE COST</small><strong>₱0.00</strong></div>
 
-              <div><small>EST. GROSS MARGIN</small><strong>₱0.00</strong></div>
+        <div><small>EST. GROSS MARGIN</small><strong>₱0.00</strong></div>
 
-            </div>
+      </div>
 
-          </div>
+    </div>
 
 
 
-          <div class="recipe-meta">
+    <div class="recipe-meta">
 
-            <span>Recipe ID: <!-- id -->product-v1</span>
+      <span>Recipe ID: <!-- id -->product-v1</span>
 
-            <span>Effective: <!-- date -->YYYY-MM-DD</span>
+      <span>Effective: <!-- date -->YYYY-MM-DD</span>
 
-            <button class="link-button" type="button">ACTIVE · Deactivate recipe</button>
+      <button class="link-button" type="button">ACTIVE · Deactivate recipe</button>
 
-            <!-- inactive state text: "INACTIVE · Activate recipe" -->
+      <!-- inactive state text: "INACTIVE · Activate recipe" -->
 
-          </div>
+    </div>
 
 
 
-          <div class="table-scroll">
+    <div class="table-scroll">
 
-            <table>
+      <table>
 
-              <thead>
+        <thead>
 
-                <tr>
+          <tr>
 
-                  <th>INGREDIENT</th>
+            <th>INGREDIENT</th>
 
-                  <th>CATEGORY</th>
+            <th>CATEGORY</th>
 
-                  <th>QUANTITY REQUIRED</th>
+            <th>QUANTITY REQUIRED</th>
 
-                  <th>UNIT</th>
+            <th>UNIT</th>
 
-                  <th>UNIT COST</th>
+            <th>UNIT COST</th>
 
-                  <th>EST. COST</th>
+            <th>EST. COST</th>
 
-                  <th>NOTES</th>
+            <th>NOTES</th>
 
-                  <th></th>
+            <th></th>
 
-                </tr>
+          </tr>
 
-              </thead>
+        </thead>
 
-              <tbody>
+        <tbody>
 
-                <!-- Repeat per recipe line -->
+          <!-- Repeat per recipe line -->
 
-                <tr>
+          <tr>
 
-                  <td><strong>Ingredient name</strong></td>
+            <td><strong>Ingredient name</strong></td>
 
-                  <td>Category</td>
+            <td>Category</td>
 
-                  <td><input class="table-number" type="number" min="0.01" step="0.01" value="0"></td>
+            <td><input class="table-number" type="number" min="0.01" step="0.01" value="0"></td>
 
-                  <td>unit</td>
+            <td>unit</td>
 
-                  <td>₱0.00</td>
+            <td>₱0.00</td>
 
-                  <td>₱0.00</td>
+            <td>₱0.00</td>
 
-                  <td>Notes</td>
+            <td>Notes</td>
 
-                  <td><button class="icon-btn" type="button" title="Remove ingredient"><svg class="i" width="15" height="15"><use href="#i-x"/></svg></button></td>
+            <td><button class="icon-btn" type="button" title="Remove ingredient"><svg class="i" width="15" height="15">
+                  <use href="#i-x" />
+                </svg></button></td>
 
-                </tr>
+          </tr>
 
-              </tbody>
+        </tbody>
 
-            </table>
+      </table>
 
-          </div>
+    </div>
 
 
 
-          <div class="recipe-add">
+    <div class="recipe-add">
 
-            <label class="field">
+      <label class="field">
 
-              <span>Ingredient</span>
+        <span>Ingredient</span>
 
-              <select><option>Ingredient name</option></select>
+        <select>
+          <option>Ingredient name</option>
+        </select>
 
-            </label>
+      </label>
 
-            <label class="field">
+      <label class="field">
 
-              <span>Quantity per drink</span>
+        <span>Quantity per drink</span>
 
-              <input type="number" min="0.01" step="0.01" value="1">
+        <input type="number" min="0.01" step="0.01" value="1">
 
-            </label>
+      </label>
 
-            <label class="field">
+      <label class="field">
 
-              <span>Notes</span>
+        <span>Notes</span>
 
-              <input placeholder="Optional">
+        <input placeholder="Optional">
 
-            </label>
+      </label>
 
-            <button class="btn primary" type="button"><svg class="i" width="15" height="15"><use href="#i-plus"/></svg> Add</button>
+      <button class="btn primary" type="button"><svg class="i" width="15" height="15">
+          <use href="#i-plus" />
+        </svg> Add</button>
 
-          </div>
+    </div>
 
 
 
-          <div class="recipe-packaging">
+    <div class="recipe-packaging">
 
-            <strong>Size-specific packaging (automatic)</strong>
+      <strong>Size-specific packaging (automatic)</strong>
 
-            <span>Regular → Small Cups · Large → Large Cups · Hot Coffee → Hot Coffee Cups, Hot Cup Lids &amp; Cup Sleeves</span>
+      <span>Regular → Small Cups · Large → Large Cups · Hot Coffee → Hot Coffee Cups, Hot Cup Lids &amp; Cup
+        Sleeves</span>
 
-            <span>Selected add-ons use their own configurable ingredient quantities. They are deducted separately from the base recipe.</span>
+      <span>Selected add-ons use their own configurable ingredient quantities. They are deducted separately from the
+        base recipe.</span>
 
-          </div>
+    </div>
 
-        </div>
+  </div>
 
-      </section>
+</section>
 
 
 
-      <!-- =====================================================
+<!-- =====================================================
 
            VIEW: PURCHASING
 
            ===================================================== -->
 
-      <section class="view" id="view-purchasing">
+<section class="view" id="view-purchasing">
 
-        <div class="page-intro">
+  <div class="page-intro">
 
-          <div>
+    <div>
 
-            <span class="eyebrow blue">PROCUREMENT</span>
+      <span class="eyebrow blue">PROCUREMENT</span>
 
-            <h1>Purchasing</h1>
+      <h1>Purchasing</h1>
 
-            <p>Create and approve ingredient-level orders. Stock only changes when goods are actually received.</p>
+      <p>Create and approve ingredient-level orders. Stock only changes when goods are actually received.</p>
 
-          </div>
+    </div>
 
-          <span class="badge"><!-- count -->0 PURCHASE ORDERS</span>
+    <span class="badge"><!-- count -->0 PURCHASE ORDERS</span>
+
+  </div>
+
+
+
+  <div class="panel">
+
+    <div class="tabs scroll-tabs purchase-tabs">
+
+      <button type="button" class="selected" data-group="po" data-target="pane-po-list">Purchase orders</button>
+
+      <button type="button" data-group="po" data-target="pane-po-create">Create purchase order</button>
+
+      <button type="button" data-group="po" data-target="pane-po-suppliers">Suppliers</button>
+
+    </div>
+
+
+
+    <!-- ---- Tab: Purchase orders ---- -->
+
+    <div data-group="po" id="pane-po-list">
+
+      <div class="table-toolbar upgraded-toolbar">
+
+        <div class="searchbox">
+
+          <svg class="i" width="16" height="16">
+            <use href="#i-search" />
+          </svg>
+
+          <input placeholder="Search supplier or ingredient">
 
         </div>
 
+        <select class="filter-select">
 
+          <option>All categories</option>
 
-        <div class="panel">
+        </select>
 
-          <div class="tabs scroll-tabs purchase-tabs">
+      </div>
 
-            <button type="button" class="selected" data-group="po" data-target="pane-po-list">Purchase orders</button>
+      <div class="purchase-list">
 
-            <button type="button" data-group="po" data-target="pane-po-create">Create purchase order</button>
-
-            <button type="button" data-group="po" data-target="pane-po-suppliers">Suppliers</button>
-
-          </div>
-
-
-
-          <!-- ---- Tab: Purchase orders ---- -->
-
-          <div data-group="po" id="pane-po-list">
-
-            <div class="table-toolbar upgraded-toolbar">
-
-              <div class="searchbox">
-
-                <svg class="i" width="16" height="16"><use href="#i-search"/></svg>
-
-                <input placeholder="Search supplier or ingredient">
-
-              </div>
-
-              <select class="filter-select">
-
-                <option>All categories</option>
-
-              </select>
-
-            </div>
-
-            <div class="purchase-list">
-
-              <!-- Repeat per purchase order.
+        <!-- Repeat per purchase order.
 
                    Status badge: PENDING APPROVAL / PARTIALLY RECEIVED = warning | APPROVED / COMPLETED = positive.
 
                    Show the Approve button only for PENDING APPROVAL (Owner). -->
 
-              <div class="purchase-order">
+        <div class="purchase-order">
 
-                <div class="purchase-order-header">
+          <div class="purchase-order-header">
 
-                  <div>
+            <div>
 
-                    <span class="eyebrow blue">PO-00001</span>
+              <span class="eyebrow blue">PO-00001</span>
 
-                    <h2>Supplier name</h2>
+              <h2>Supplier name</h2>
 
-                    <small>Date, time · Requested by User · Expected YYYY-MM-DD</small>
+              <small>Date, time · Requested by User · Expected YYYY-MM-DD</small>
 
-                  </div>
+            </div>
 
-                  <div>
+            <div>
 
-                    <span class="badge warning">PENDING APPROVAL</span>
+              <span class="badge warning">PENDING APPROVAL</span>
 
-                    <button class="btn secondary" type="button">Approve purchase</button>
-
-                  </div>
-
-                </div>
-
-                <div class="table-scroll">
-
-                  <table>
-
-                    <thead>
-
-                      <tr>
-
-                        <th>ITEM</th>
-
-                        <th>ORDERED</th>
-
-                        <th>RECEIVED</th>
-
-                        <th>REMAINING</th>
-
-                        <th>UNIT COST</th>
-
-                        <th>LINE COST</th>
-
-                      </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                      <tr>
-
-                        <td><strong>Ingredient name</strong></td>
-
-                        <td>0 unit</td>
-
-                        <td>0</td>
-
-                        <td>0</td>
-
-                        <td>₱0.00</td>
-
-                        <td>₱0.00</td>
-
-                      </tr>
-
-                    </tbody>
-
-                  </table>
-
-                </div>
-
-                <div class="purchase-total">
-
-                  <span>Order notes / Approved by User</span>
-
-                  <strong>₱0.00</strong>
-
-                </div>
-
-              </div>
-
-
-
-              <div class="empty" hidden>
-
-                <span class="empty-icon"><svg class="i" width="22" height="22"><use href="#i-box"/></svg></span>
-
-                <strong>No purchase orders yet</strong>
-
-                <span>Create a supplier and prepare an ingredient-level purchase order.</span>
-
-              </div>
+              <button class="btn secondary" type="button">Approve purchase</button>
 
             </div>
 
           </div>
 
+          <div class="table-scroll">
 
+            <table>
 
-          <!-- ---- Tab: Create purchase order ---- -->
+              <thead>
 
-          <div data-group="po" id="pane-po-create" hidden>
+                <tr>
 
-            <div class="purchase-form">
+                  <th>ITEM</th>
 
-              <div class="form-grid">
+                  <th>ORDERED</th>
 
-                <label class="field">
+                  <th>RECEIVED</th>
 
-                  <span>Supplier</span>
+                  <th>REMAINING</th>
 
-                  <select>
+                  <th>UNIT COST</th>
 
-                    <option value="">Select supplier</option>
+                  <th>LINE COST</th>
 
-                    <!-- loop active suppliers -->
+                </tr>
 
-                  </select>
+              </thead>
 
-                </label>
+              <tbody>
 
-                <label class="field">
+                <tr>
 
-                  <span>Expected delivery</span>
+                  <td><strong>Ingredient name</strong></td>
 
-                  <input type="date">
+                  <td>0 unit</td>
 
-                </label>
+                  <td>0</td>
 
-              </div>
+                  <td>0</td>
 
-              <label class="field">
+                  <td>₱0.00</td>
 
-                <span>Notes</span>
+                  <td>₱0.00</td>
 
-                <textarea placeholder="Optional order notes"></textarea>
+                </tr>
 
-              </label>
+              </tbody>
 
-
-
-              <div class="section-head">
-
-                <div>
-
-                  <span class="eyebrow">PURCHASE DETAILS</span>
-
-                  <h2>Add ingredients</h2>
-
-                </div>
-
-              </div>
-
-
-
-              <div class="purchase-item-entry">
-
-                <label class="field">
-
-                  <span>Ingredient</span>
-
-                  <select><option>Category — Ingredient name</option></select>
-
-                </label>
-
-                <label class="field">
-
-                  <span>Quantity</span>
-
-                  <input type="number" min="0.01" step="0.01">
-
-                </label>
-
-                <label class="field">
-
-                  <span>Unit cost</span>
-
-                  <input type="number" min="0" step="0.01">
-
-                </label>
-
-                <button class="btn secondary" type="button" disabled><svg class="i" width="15" height="15"><use href="#i-plus"/></svg> Add item</button>
-
-              </div>
-
-
-
-              <div class="table-scroll">
-
-                <table>
-
-                  <thead>
-
-                    <tr>
-
-                      <th>INGREDIENT</th>
-
-                      <th>CATEGORY</th>
-
-                      <th>QTY</th>
-
-                      <th>UNIT COST</th>
-
-                      <th>LINE COST</th>
-
-                      <th></th>
-
-                    </tr>
-
-                  </thead>
-
-                  <tbody>
-
-                    <!-- Repeat per added item -->
-
-                    <tr>
-
-                      <td><strong>Ingredient name</strong></td>
-
-                      <td>Category</td>
-
-                      <td>0 unit</td>
-
-                      <td>₱0.00</td>
-
-                      <td><strong>₱0.00</strong></td>
-
-                      <td><button class="icon-btn" type="button"><svg class="i" width="15" height="15"><use href="#i-x"/></svg></button></td>
-
-                    </tr>
-
-                  </tbody>
-
-                </table>
-
-              </div>
-
-
-
-              <div class="purchase-total">
-
-                <span>Estimated purchase total</span>
-
-                <strong>₱0.00</strong>
-
-                <button class="btn primary" type="button" disabled>Submit for approval <svg class="i" width="15" height="15"><use href="#i-arrow"/></svg></button>
-
-              </div>
-
-            </div>
+            </table>
 
           </div>
 
+          <div class="purchase-total">
 
+            <span>Order notes / Approved by User</span>
 
-          <!-- ---- Tab: Suppliers ---- -->
-
-          <div data-group="po" id="pane-po-suppliers" hidden>
-
-            <div class="purchase-form">
-
-              <div class="section-head">
-
-                <div>
-
-                  <span class="eyebrow">SUPPLIER MASTER</span>
-
-                  <h2>Add supplier</h2>
-
-                </div>
-
-              </div>
-
-              <div class="form-grid">
-
-                <label class="field"><span>Supplier name</span><input></label>
-
-                <label class="field"><span>Contact person</span><input></label>
-
-                <label class="field"><span>Contact number</span><input></label>
-
-                <label class="field"><span>Email</span><input type="email"></label>
-
-                <label class="field"><span>Address</span><input></label>
-
-                <label class="field"><span>Notes</span><input></label>
-
-              </div>
-
-              <button class="btn primary" type="button">Save supplier</button>
-
-
-
-              <div class="table-scroll">
-
-                <table>
-
-                  <thead>
-
-                    <tr>
-
-                      <th>SUPPLIER</th>
-
-                      <th>CONTACT</th>
-
-                      <th>PHONE</th>
-
-                      <th>EMAIL</th>
-
-                      <th>STATUS</th>
-
-                      <th>ACTION</th>
-
-                    </tr>
-
-                  </thead>
-
-                  <tbody>
-
-                    <!-- Repeat per supplier. Status badge: ACTIVE = "badge positive", INACTIVE = plain "badge" -->
-
-                    <tr>
-
-                      <td><strong>Supplier name</strong><small class="cell-note">Address</small></td>
-
-                      <td>Contact person</td>
-
-                      <td>Phone</td>
-
-                      <td>email@example.com</td>
-
-                      <td><span class="badge positive">ACTIVE</span></td>
-
-                      <td><button class="link-button" type="button">Deactivate</button></td>
-
-                    </tr>
-
-                  </tbody>
-
-                </table>
-
-              </div>
-
-              <div class="empty" hidden>
-
-                <span class="empty-icon"><svg class="i" width="22" height="22"><use href="#i-box"/></svg></span>
-
-                <strong>No suppliers yet</strong>
-
-                <span>Add a supplier to begin purchasing.</span>
-
-              </div>
-
-            </div>
+            <strong>₱0.00</strong>
 
           </div>
 
         </div>
 
-      </section>
+
+
+        <div class="empty" hidden>
+
+          <span class="empty-icon"><svg class="i" width="22" height="22">
+              <use href="#i-box" />
+            </svg></span>
+
+          <strong>No purchase orders yet</strong>
+
+          <span>Create a supplier and prepare an ingredient-level purchase order.</span>
+
+        </div>
+
+      </div>
+
+    </div>
 
 
 
-      <!-- =====================================================
+    <!-- ---- Tab: Create purchase order ---- -->
+
+    <div data-group="po" id="pane-po-create" hidden>
+
+      <div class="purchase-form">
+
+        <div class="form-grid">
+
+          <label class="field">
+
+            <span>Supplier</span>
+
+            <select>
+
+              <option value="">Select supplier</option>
+
+              <!-- loop active suppliers -->
+
+            </select>
+
+          </label>
+
+          <label class="field">
+
+            <span>Expected delivery</span>
+
+            <input type="date">
+
+          </label>
+
+        </div>
+
+        <label class="field">
+
+          <span>Notes</span>
+
+          <textarea placeholder="Optional order notes"></textarea>
+
+        </label>
+
+
+
+        <div class="section-head">
+
+          <div>
+
+            <span class="eyebrow">PURCHASE DETAILS</span>
+
+            <h2>Add ingredients</h2>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="purchase-item-entry">
+
+          <label class="field">
+
+            <span>Ingredient</span>
+
+            <select>
+              <option>Category — Ingredient name</option>
+            </select>
+
+          </label>
+
+          <label class="field">
+
+            <span>Quantity</span>
+
+            <input type="number" min="0.01" step="0.01">
+
+          </label>
+
+          <label class="field">
+
+            <span>Unit cost</span>
+
+            <input type="number" min="0" step="0.01">
+
+          </label>
+
+          <button class="btn secondary" type="button" disabled><svg class="i" width="15" height="15">
+              <use href="#i-plus" />
+            </svg> Add item</button>
+
+        </div>
+
+
+
+        <div class="table-scroll">
+
+          <table>
+
+            <thead>
+
+              <tr>
+
+                <th>INGREDIENT</th>
+
+                <th>CATEGORY</th>
+
+                <th>QTY</th>
+
+                <th>UNIT COST</th>
+
+                <th>LINE COST</th>
+
+                <th></th>
+
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              <!-- Repeat per added item -->
+
+              <tr>
+
+                <td><strong>Ingredient name</strong></td>
+
+                <td>Category</td>
+
+                <td>0 unit</td>
+
+                <td>₱0.00</td>
+
+                <td><strong>₱0.00</strong></td>
+
+                <td><button class="icon-btn" type="button"><svg class="i" width="15" height="15">
+                      <use href="#i-x" />
+                    </svg></button></td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+
+
+        <div class="purchase-total">
+
+          <span>Estimated purchase total</span>
+
+          <strong>₱0.00</strong>
+
+          <button class="btn primary" type="button" disabled>Submit for approval <svg class="i" width="15" height="15">
+              <use href="#i-arrow" />
+            </svg></button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- ---- Tab: Suppliers ---- -->
+
+    <div data-group="po" id="pane-po-suppliers" hidden>
+
+      <div class="purchase-form">
+
+        <div class="section-head">
+
+          <div>
+
+            <span class="eyebrow">SUPPLIER MASTER</span>
+
+            <h2>Add supplier</h2>
+
+          </div>
+
+        </div>
+
+        <div class="form-grid">
+
+          <label class="field"><span>Supplier name</span><input></label>
+
+          <label class="field"><span>Contact person</span><input></label>
+
+          <label class="field"><span>Contact number</span><input></label>
+
+          <label class="field"><span>Email</span><input type="email"></label>
+
+          <label class="field"><span>Address</span><input></label>
+
+          <label class="field"><span>Notes</span><input></label>
+
+        </div>
+
+        <button class="btn primary" type="button">Save supplier</button>
+
+
+
+        <div class="table-scroll">
+
+          <table>
+
+            <thead>
+
+              <tr>
+
+                <th>SUPPLIER</th>
+
+                <th>CONTACT</th>
+
+                <th>PHONE</th>
+
+                <th>EMAIL</th>
+
+                <th>STATUS</th>
+
+                <th>ACTION</th>
+
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              <!-- Repeat per supplier. Status badge: ACTIVE = "badge positive", INACTIVE = plain "badge" -->
+
+              <tr>
+
+                <td><strong>Supplier name</strong><small class="cell-note">Address</small></td>
+
+                <td>Contact person</td>
+
+                <td>Phone</td>
+
+                <td>email@example.com</td>
+
+                <td><span class="badge positive">ACTIVE</span></td>
+
+                <td><button class="link-button" type="button">Deactivate</button></td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <div class="empty" hidden>
+
+          <span class="empty-icon"><svg class="i" width="22" height="22">
+              <use href="#i-box" />
+            </svg></span>
+
+          <strong>No suppliers yet</strong>
+
+          <span>Add a supplier to begin purchasing.</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- =====================================================
 
            VIEW: RECEIVING
 
            ===================================================== -->
 
-      <section class="view" id="view-receiving">
+<section class="view" id="view-receiving">
 
-        <div class="page-intro">
+  <div class="page-intro">
 
-          <div>
+    <div>
 
-            <span class="eyebrow blue">GOODS IN</span>
+      <span class="eyebrow blue">GOODS IN</span>
 
-            <h1>Receiving</h1>
+      <h1>Receiving</h1>
 
-            <p>Receive each purchase in one or more deliveries. Only actual quantities increase stock.</p>
+      <p>Receive each purchase in one or more deliveries. Only actual quantities increase stock.</p>
 
-          </div>
+    </div>
 
-          <span class="badge"><!-- count -->0 OPEN PURCHASES</span>
+    <span class="badge"><!-- count -->0 OPEN PURCHASES</span>
 
-        </div>
+  </div>
 
 
 
-        <div class="panel receive-panel">
+  <div class="panel receive-panel">
 
-          <div class="table-toolbar">
+    <div class="table-toolbar">
 
-            <label class="field">
+      <label class="field">
 
-              <span>Select approved purchase order</span>
+        <span>Select approved purchase order</span>
 
-              <select>
+        <select>
 
-                <option value="">Select purchase order</option>
+          <option value="">Select purchase order</option>
 
-                <!-- loop: <option>PO-00001 · Supplier · APPROVED</option> -->
+          <!-- loop: <option>PO-00001 · Supplier · APPROVED</option> -->
 
-              </select>
+        </select>
 
-            </label>
+      </label>
 
-            <div class="receipt-policy">
+      <div class="receipt-policy">
 
-              <svg class="i" width="16" height="16"><use href="#i-clock"/></svg>
+        <svg class="i" width="16" height="16">
+          <use href="#i-clock" />
+        </svg>
 
-              Received date: <!-- today -->YYYY-MM-DD · Expiration: <!-- today + 2 months -->YYYY-MM-DD
+        Received date: <!-- today -->YYYY-MM-DD · Expiration: <!-- today + 2 months -->YYYY-MM-DD
 
-            </div>
+      </div>
 
-          </div>
+    </div>
 
 
 
-          <div class="receive-context">
+    <div class="receive-context">
 
-            <span>Supplier <strong>Supplier name</strong></span>
+      <span>Supplier <strong>Supplier name</strong></span>
 
-            <span>Ordered <strong>Date, time</strong></span>
+      <span>Ordered <strong>Date, time</strong></span>
 
-            <span>Status <span class="badge positive">APPROVED</span></span>
+      <span>Status <span class="badge positive">APPROVED</span></span>
 
-          </div>
+    </div>
 
 
 
-          <div class="table-scroll">
+    <div class="table-scroll">
 
-            <table>
+      <table>
 
-              <thead>
+        <thead>
 
-                <tr>
+          <tr>
 
-                  <th>INGREDIENT</th>
+            <th>INGREDIENT</th>
 
-                  <th>ORDERED</th>
+            <th>ORDERED</th>
 
-                  <th>RECEIVED TO DATE</th>
+            <th>RECEIVED TO DATE</th>
 
-                  <th>REMAINING</th>
+            <th>REMAINING</th>
 
-                  <th>ACTUAL RECEIVED NOW</th>
+            <th>ACTUAL RECEIVED NOW</th>
 
-                  <th>CUMULATIVE VARIANCE</th>
+            <th>CUMULATIVE VARIANCE</th>
 
-                </tr>
+          </tr>
 
-              </thead>
+        </thead>
 
-              <tbody>
+        <tbody>
 
-                <!-- Repeat per item. Variance: class "negative-text" when < 0, else "positive-text" -->
+          <!-- Repeat per item. Variance: class "negative-text" when < 0, else "positive-text" -->
 
-                <tr>
+          <tr>
 
-                  <td><strong>Ingredient name</strong><small class="cell-note">Category</small></td>
+            <td><strong>Ingredient name</strong><small class="cell-note">Category</small></td>
 
-                  <td>0 unit</td>
+            <td>0 unit</td>
 
-                  <td>0 unit</td>
+            <td>0 unit</td>
 
-                  <td>0 unit</td>
+            <td>0 unit</td>
 
-                  <td><input class="table-number" type="number" min="0" step="0.01" placeholder="0"></td>
+            <td><input class="table-number" type="number" min="0" step="0.01" placeholder="0"></td>
 
-                  <td class="negative-text">0 unit</td>
+            <td class="negative-text">0 unit</td>
 
-                </tr>
+          </tr>
 
-              </tbody>
+        </tbody>
 
-            </table>
+      </table>
 
-          </div>
+    </div>
 
 
 
-          <div class="receive-footer">
+    <div class="receive-footer">
 
-            <small>Each confirmation creates a separate receiving event, dated inventory lot, movement and audit entry.</small>
+      <small>Each confirmation creates a separate receiving event, dated inventory lot, movement and audit
+        entry.</small>
 
-            <button class="btn primary" type="button" disabled><svg class="i" width="16" height="16"><use href="#i-check"/></svg> Confirm actual receipt</button>
+      <button class="btn primary" type="button" disabled><svg class="i" width="16" height="16">
+          <use href="#i-check" />
+        </svg> Confirm actual receipt</button>
 
-          </div>
+    </div>
 
 
 
-          <!-- Show instead of the above when nothing is open -->
+    <!-- Show instead of the above when nothing is open -->
 
-          <div class="empty" hidden>
+    <div class="empty" hidden>
 
-            <span class="empty-icon"><svg class="i" width="22" height="22"><use href="#i-box"/></svg></span>
+      <span class="empty-icon"><svg class="i" width="22" height="22">
+          <use href="#i-box" />
+        </svg></span>
 
-            <strong>No approved purchases to receive</strong>
+      <strong>No approved purchases to receive</strong>
 
-            <span>Approve a purchase order before recording deliveries.</span>
+      <span>Approve a purchase order before recording deliveries.</span>
 
-          </div>
+    </div>
 
-        </div>
+  </div>
 
 
 
-        <div class="panel table-panel spaced-panel">
+  <div class="panel table-panel spaced-panel">
 
-          <div class="table-toolbar">
+    <div class="table-toolbar">
 
-            <h2>Receiving history &amp; variances</h2>
+      <h2>Receiving history &amp; variances</h2>
 
-            <span class="badge"><!-- count -->0 EVENTS</span>
+      <span class="badge"><!-- count -->0 EVENTS</span>
 
-          </div>
+    </div>
 
-          <div class="table-scroll">
+    <div class="table-scroll">
 
-            <table>
+      <table>
 
-              <thead>
+        <thead>
 
-                <tr>
+          <tr>
 
-                  <th>RECEIPT / DATE</th>
+            <th>RECEIPT / DATE</th>
 
-                  <th>PO / SUPPLIER</th>
+            <th>PO / SUPPLIER</th>
 
-                  <th>INGREDIENT</th>
+            <th>INGREDIENT</th>
 
-                  <th>ORDERED</th>
+            <th>ORDERED</th>
 
-                  <th>THIS DELIVERY</th>
+            <th>THIS DELIVERY</th>
 
-                  <th>VARIANCE AFTER DELIVERY</th>
+            <th>VARIANCE AFTER DELIVERY</th>
 
-                  <th>EXPIRES</th>
+            <th>EXPIRES</th>
 
-                </tr>
+          </tr>
 
-              </thead>
+        </thead>
 
-              <tbody>
+        <tbody>
 
-                <tr>
+          <tr>
 
-                  <td><strong>Receipt ID</strong><small class="cell-note">Date, time</small></td>
+            <td><strong>Receipt ID</strong><small class="cell-note">Date, time</small></td>
 
-                  <td>PO ID · Supplier</td>
+            <td>PO ID · Supplier</td>
 
-                  <td>Ingredient name</td>
+            <td>Ingredient name</td>
 
-                  <td>0</td>
+            <td>0</td>
 
-                  <td><strong>+0</strong></td>
+            <td><strong>+0</strong></td>
 
-                  <td class="positive-text">0</td>
+            <td class="positive-text">0</td>
 
-                  <td>YYYY-MM-DD</td>
+            <td>YYYY-MM-DD</td>
 
-                </tr>
+          </tr>
 
-              </tbody>
+        </tbody>
 
-            </table>
+      </table>
 
-          </div>
+    </div>
 
-          <div class="empty" hidden>
+    <div class="empty" hidden>
 
-            <span class="empty-icon"><svg class="i" width="22" height="22"><use href="#i-box"/></svg></span>
+      <span class="empty-icon"><svg class="i" width="22" height="22">
+          <use href="#i-box" />
+        </svg></span>
 
-            <strong>No receiving events yet</strong>
+      <strong>No receiving events yet</strong>
 
-            <span>Each partial delivery will be recorded separately here.</span>
+      <span>Each partial delivery will be recorded separately here.</span>
 
-          </div>
+    </div>
 
-        </div>
+  </div>
 
-      </section>
+</section>
 
 
 
-      <!-- =====================================================
+<!-- =====================================================
 
            VIEW: INGREDIENT ANALYTICS
 
            ===================================================== -->
 
-      <section class="view" id="view-analytics">
+<section class="view" id="view-analytics">
 
-        <div class="page-intro">
+  <div class="page-intro">
+
+    <div>
+
+      <span class="eyebrow blue">INSIGHTS</span>
+
+      <h1>Ingredient Analytics</h1>
+
+      <p>See how each ingredient is used, wasted and restocked.</p>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="ingredient-analytics" style="margin-top:0">
+
+    <div class="section-head">
+
+      <div>
+
+        <span class="eyebrow">INGREDIENT INTELLIGENCE</span>
+
+        <h2>Usage, impact &amp; restocking</h2>
+
+      </div>
+
+      <a class="btn secondary" href="#purchasing" data-view="purchasing">Review in Purchasing <svg class="i" width="15"
+          height="15">
+          <use href="#i-arrow" />
+        </svg></a>
+
+    </div>
+
+
+
+    <div class="ingredient-analytics-grid">
+
+      <div class="inner-panel">
+
+        <label class="field">
+
+          <span>Select an ingredient</span>
+
+          <select>
+            <option>Ingredient name</option>
+          </select>
+
+        </label>
+
+        <div class="detail-summary">
+
+          <div><small>SALES USAGE</small><strong>0 unit</strong></div>
+
+          <div><small>AVAILABLE</small><strong>0 unit</strong></div>
+
+          <div><small>WASTE / LOSS</small><strong>0 unit</strong></div>
+
+          <div><small>RECEIVING EVENTS</small><strong>0</strong></div>
+
+        </div>
+
+        <div class="detail-links">
+
+          <strong>Products using <!-- ingredient -->Ingredient name</strong>
 
           <div>
 
-            <span class="eyebrow blue">INSIGHTS</span>
+            <!-- Repeat -->
 
-            <h1>Ingredient Analytics</h1>
-
-            <p>See how each ingredient is used, wasted and restocked.</p>
+            <span>Category — Product name</span>
 
           </div>
 
         </div>
 
+        <p class="helper-line">Waste rate: 0.0% · Ingredient turnover &amp; forecast: INSUFFICIENT DATA without
+          historical average inventory cost.</p>
 
-
-        <div class="ingredient-analytics" style="margin-top:0">
-
-          <div class="section-head">
-
-            <div>
-
-              <span class="eyebrow">INGREDIENT INTELLIGENCE</span>
-
-              <h2>Usage, impact &amp; restocking</h2>
-
-            </div>
-
-            <a class="btn secondary" href="#purchasing" data-view="purchasing">Review in Purchasing <svg class="i" width="15" height="15"><use href="#i-arrow"/></svg></a>
-
-          </div>
+      </div>
 
 
 
-          <div class="ingredient-analytics-grid">
+      <div class="inner-panel">
 
-            <div class="inner-panel">
+        <strong>Most used ingredients</strong>
 
-              <label class="field">
+        <!-- Repeat (top 7) -->
 
-                <span>Select an ingredient</span>
+        <div class="category-row"><span>Ingredient name</span><strong>0 unit</strong></div>
 
-                <select><option>Ingredient name</option></select>
+        <div class="empty" hidden>
 
-              </label>
+          <span class="empty-icon"><svg class="i" width="22" height="22">
+              <use href="#i-box" />
+            </svg></span>
 
-              <div class="detail-summary">
+          <strong>No sales usage yet</strong>
 
-                <div><small>SALES USAGE</small><strong>0 unit</strong></div>
-
-                <div><small>AVAILABLE</small><strong>0 unit</strong></div>
-
-                <div><small>WASTE / LOSS</small><strong>0 unit</strong></div>
-
-                <div><small>RECEIVING EVENTS</small><strong>0</strong></div>
-
-              </div>
-
-              <div class="detail-links">
-
-                <strong>Products using <!-- ingredient -->Ingredient name</strong>
-
-                <div>
-
-                  <!-- Repeat -->
-
-                  <span>Category — Product name</span>
-
-                </div>
-
-              </div>
-
-              <p class="helper-line">Waste rate: 0.0% · Ingredient turnover &amp; forecast: INSUFFICIENT DATA without historical average inventory cost.</p>
-
-            </div>
-
-
-
-            <div class="inner-panel">
-
-              <strong>Most used ingredients</strong>
-
-              <!-- Repeat (top 7) -->
-
-              <div class="category-row"><span>Ingredient name</span><strong>0 unit</strong></div>
-
-              <div class="empty" hidden>
-
-                <span class="empty-icon"><svg class="i" width="22" height="22"><use href="#i-box"/></svg></span>
-
-                <strong>No sales usage yet</strong>
-
-                <span>Complete a cash sale to see ingredient consumption rankings.</span>
-
-              </div>
-
-
-
-              <strong class="analytics-subtitle">Restocking recommendations</strong>
-
-              <!-- Repeat (top 5) -->
-
-              <div class="category-row">
-
-                <span>Ingredient name<small class="cell-note">0 products affected</small></span>
-
-                <strong>RESTOCK RECOMMENDED</strong>
-
-              </div>
-
-              <p class="helper-line" hidden>No current restock recommendations.</p>
-
-            </div>
-
-          </div>
+          <span>Complete a cash sale to see ingredient consumption rankings.</span>
 
         </div>
 
-      </section>
+
+
+        <strong class="analytics-subtitle">Restocking recommendations</strong>
+
+        <!-- Repeat (top 5) -->
+
+        <div class="category-row">
+
+          <span>Ingredient name<small class="cell-note">0 products affected</small></span>
+
+          <strong>RESTOCK RECOMMENDED</strong>
+
+        </div>
+
+        <p class="helper-line" hidden>No current restock recommendations.</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
 
 
 
@@ -1420,7 +1471,9 @@ require_once __DIR__ . '/include/header.php';
 
       </div>
 
-      <button class="icon-btn" type="button" data-close aria-label="Close"><svg class="i" width="18" height="18"><use href="#i-x"/></svg></button>
+      <button class="icon-btn" type="button" data-close aria-label="Close"><svg class="i" width="18" height="18">
+          <use href="#i-x" />
+        </svg></button>
 
     </div>
 
@@ -1508,7 +1561,9 @@ require_once __DIR__ . '/include/header.php';
 
       </div>
 
-      <button class="icon-btn" type="button" data-close aria-label="Close"><svg class="i" width="18" height="18"><use href="#i-x"/></svg></button>
+      <button class="icon-btn" type="button" data-close aria-label="Close"><svg class="i" width="18" height="18">
+          <use href="#i-x" />
+        </svg></button>
 
     </div>
 
@@ -1516,7 +1571,9 @@ require_once __DIR__ . '/include/header.php';
 
       <label class="field"><span>Ingredient name</span><input></label>
 
-      <label class="field"><span>Category</span><select><option>Category name</option></select></label>
+      <label class="field"><span>Category</span><select>
+          <option>Category name</option>
+        </select></label>
 
       <label class="field"><span>Subcategory</span><input></label>
 
@@ -1528,11 +1585,16 @@ require_once __DIR__ . '/include/header.php';
 
       <label class="field"><span>Unit cost</span><input type="number" min="0" step="0.01" value="0"></label>
 
-      <label class="field"><span>Preferred supplier</span><select><option value="">Not assigned</option></select></label>
+      <label class="field"><span>Preferred supplier</span><select>
+          <option value="">Not assigned</option>
+        </select></label>
 
       <label class="field"><span>Notes</span><textarea></textarea></label>
 
-      <label class="field"><span>Status</span><select><option value="true">ACTIVE</option><option value="false">INACTIVE</option></select></label>
+      <label class="field"><span>Status</span><select>
+          <option value="true">ACTIVE</option>
+          <option value="false">INACTIVE</option>
+        </select></label>
 
     </div>
 
@@ -1550,119 +1612,117 @@ require_once __DIR__ . '/include/header.php';
 
 <script>
 
-(function () {
+  (function () {
 
-  /* ---------- view switching (hash-based) ---------- */
+    /* ---------- view switching (hash-based) ---------- */
 
-  var VIEWS = {
+    var VIEWS = {
 
-    inventory:   { section: 'inventory', title: 'Inventory' },
+      inventory: { section: 'inventory', title: 'Inventory' },
 
-    ingredients: { section: 'inventory', title: 'Ingredients' },
+      ingredients: { section: 'inventory', title: 'Ingredients' },
 
-    recipes:     { section: 'recipes',   title: 'Recipes' },
+      recipes: { section: 'recipes', title: 'Recipes' },
 
-    purchasing:  { section: 'purchasing', title: 'Purchasing' },
+      purchasing: { section: 'purchasing', title: 'Purchasing' },
 
-    receiving:   { section: 'receiving', title: 'Receiving' },
+      receiving: { section: 'receiving', title: 'Receiving' },
 
-    analytics:   { section: 'analytics', title: 'Ingredient Analytics' }
+      analytics: { section: 'analytics', title: 'Ingredient Analytics' }
 
-  };
+    };
 
 
 
-  function show(name) {
+    function show(name) {
 
-    var v = VIEWS[name] || VIEWS.inventory;
+      var v = VIEWS[name] || VIEWS.inventory;
 
-    name = VIEWS[name] ? name : 'inventory';
+      name = VIEWS[name] ? name : 'inventory';
 
-    document.querySelectorAll('.view').forEach(function (el) {
+      document.querySelectorAll('.view').forEach(function (el) {
 
-      el.classList.toggle('active', el.id === 'view-' + v.section);
+        el.classList.toggle('active', el.id === 'view-' + v.section);
+
+      });
+
+      document.querySelectorAll('.nav-link[data-view]').forEach(function (a) {
+
+        var on = a.getAttribute('data-view') === name;
+
+        a.classList.toggle('active', on);
+
+        var pip = a.querySelector('.active-pip');
+
+        if (pip) pip.hidden = !on;
+
+      });
+
+      document.getElementById('crumb').textContent = v.title;
+
+      document.getElementById('inv-title').textContent = (name === 'ingredients') ? 'Ingredients' : 'Inventory';
+
+      document.title = v.title + ' · BigBrew Smart Operations';
+
+      if (window\.closeMenu) window\.closeMenu();
+
+      window\.scrollTo(0, 0);
+
+    }
+
+    window\.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+
+    show(location.hash.slice(1));
+
+
+
+    /* ---------- tabs ---------- */
+
+    document.addEventListener('click', function (e) {
+
+      var tab = e.target.closest('.tabs button[data-target]');
+
+      if (!tab) return;
+
+      var group = tab.getAttribute('data-group');
+
+      document.querySelectorAll('.tabs button[data-group="' + group + '"]').forEach(function (b) {
+
+        b.classList.toggle('selected', b === tab);
+
+      });
+
+      document.querySelectorAll('div[data-group="' + group + '"]').forEach(function (p) {
+
+        p.hidden = (p.id !== tab.getAttribute('data-target'));
+
+      });
 
     });
 
-    document.querySelectorAll('.nav-link[data-view]').forEach(function (a) {
+    /* ---------- modals ---------- */
 
-      var on = a.getAttribute('data-view') === name;
+    function closeModals() { document.querySelectorAll('.modal-backdrop').forEach(function (m) { m.hidden = true; }); }
 
-      a.classList.toggle('active', on);
+    document.addEventListener('click', function (e) {
 
-      var pip = a.querySelector('.active-pip');
+      var opener = e.target.closest('[data-open]');
 
-      if (pip) pip.hidden = !on;
+      if (opener) { closeModals(); document.getElementById(opener.getAttribute('data-open')).hidden = false; return; }
 
-    });
-
-    document.getElementById('crumb').textContent = v.title;
-
-    document.getElementById('inv-title').textContent = (name === 'ingredients') ? 'Ingredients' : 'Inventory';
-
-    document.title = v.title + ' · BigBrew Smart Operations';
-
-    if (window\.closeMenu) window\.closeMenu();
-
-    window\.scrollTo(0, 0);
-
-  }
-
-  window\.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
-
-  show(location.hash.slice(1));
-
-
-
-  /* ---------- tabs ---------- */
-
-  document.addEventListener('click', function (e) {
-
-    var tab = e.target.closest('.tabs button[data-target]');
-
-    if (!tab) return;
-
-    var group = tab.getAttribute('data-group');
-
-    document.querySelectorAll('.tabs button[data-group="' + group + '"]').forEach(function (b) {
-
-      b.classList.toggle('selected', b === tab);
+      if (e.target.closest('[data-close]')) closeModals();
 
     });
 
-    document.querySelectorAll('div[data-group="' + group + '"]').forEach(function (p) {
+    document.querySelectorAll('.modal-backdrop').forEach(function (m) {
 
-      p.hidden = (p.id !== tab.getAttribute('data-target'));
+      m.addEventListener('mousedown', function (e) { if (e.target === m) closeModals(); });
 
     });
 
-  });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModals(); });
 
-
-
-  /* ---------- modals ---------- */
-
-  function closeModals() { document.querySelectorAll('.modal-backdrop').forEach(function (m) { m.hidden = true; }); }
-
-  document.addEventListener('click', function (e) {
-
-    var opener = e.target.closest('[data-open]');
-
-    if (opener) { closeModals(); document.getElementById(opener.getAttribute('data-open')).hidden = false; return; }
-
-    if (e.target.closest('[data-close]')) closeModals();
-
-  });
-
-  document.querySelectorAll('.modal-backdrop').forEach(function (m) {
-
-    m.addEventListener('mousedown', function (e) { if (e.target === m) closeModals(); });
-
-  });
-
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModals(); });
-
-})();
+  })();
 
 </script>
 
