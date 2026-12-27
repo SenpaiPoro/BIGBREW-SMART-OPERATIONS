@@ -1,27 +1,21 @@
 <?php
 include '../config/function.php';
-
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
-
 // Check if user is logged in
 if (empty($_SESSION['username'])) {
     header('Location: ../login.php');
     exit;
 }
-
 // Get logged-in user
 $employeeID = $_SESSION['id'];
-
 $sql = "SELECT * FROM account WHERE id = ?";
 $stmt = mysqli_prepare($conn, $sql);
 mysqli_stmt_bind_param($stmt, "i", $employeeID);
 mysqli_stmt_execute($stmt);
-
 $query = mysqli_stmt_get_result($stmt);
 $user = mysqli_fetch_assoc($query);
-
 // User information
 $userName = $user['first_name'] ?? $_SESSION['username'];
 $userRole = $user['type'] ?? 'Employee';
@@ -30,7 +24,6 @@ $userInitials = strtoupper(substr($userName, 0, 1));
 // Dashboard information
 $today = date('M j, Y');
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
