@@ -20,7 +20,6 @@ $user = mysqli_fetch_assoc($query);
 $userName = $user['first_name'] ?? $_SESSION['username'];
 $userRole = $user['type'] ?? 'Employee';
 $userInitials = strtoupper(substr($userName, 0, 1));
-
 // Dashboard information
 $today = date('M j, Y');
 ?>
